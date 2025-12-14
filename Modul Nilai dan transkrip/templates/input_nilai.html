@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input" class="active">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>✏️ Form Input Nilai</h2>
+            <p>Input nilai mahasiswa - KRITERIA 1: Form Web untuk Dosen</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">
+            ❌ {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="form-card">
+            <form method="POST" action="/nilai/input" class="nilai-form">
+                <div class="form-section">
+                    <h3>📋 Data Nilai</h3>
+                    
+                    <div class="form-group">
+                        <label for="nim">Mahasiswa *</label>
+                        <select name="nim" id="nim" required>
+                            <option value="">-- Pilih Mahasiswa --</option>
+                            {% for mhs in mahasiswa_list %}
+                            <option value="{{ mhs.nim }}">{{ mhs.nim }} - {{ mhs.nama }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kode_mk">Mata Kuliah *</label>
+                        <select name="kode_mk" id="kode_mk" required>
+                            <option value="">-- Pilih Mata Kuliah --</option>
+                            {% for mk in mk_list %}
+                            <option value="{{ mk.kode_mk }}">{{ mk.kode_mk }} - {{ mk.nama_mk }} ({{ mk.sks }} SKS)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="semester">Semester *</label>
+                            <input type="number" name="semester" id="semester" min="1" max="14" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nilai_huruf">Nilai *</label>
+                            <select name="nilai_huruf" id="nilai_huruf" required>
+                                <option value="">-- Pilih Nilai --</option>
+                                {% for nilai in nilai_options %}
+                                <option value="{{ nilai }}">{{ nilai }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>� Presensi (BUSINESS RULE)</h3>
+                    
+                    <div class="form-group">
+                        <label for="presensi">Persentase Kehadiran (%) *</label>
+                        <input type="number" name="presensi" id="presensi" min="0" max="100" step="0.1" value="100" required>
+                        <small style="color: #e74c3c; font-weight: bold;">
+                            ⚠️ PERHATIAN: Minimal 75% untuk dapat mengikuti ujian!
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>�👤 Informasi Dosen</h3>
+                    
+                    <div class="form-group">
+                        <label for="changed_by">Nama Dosen *</label>
+                        <input type="text" name="changed_by" id="changed_by" required placeholder="Contoh: Dr. Andi Pratama">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Keterangan</label>
+                        <textarea name="reason" id="reason" rows="3" placeholder="Opsional: Alasan input nilai (misal: Nilai UTS, Nilai UAS, dll)">Input nilai</textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Simpan Nilai</button>
+                    <a href="/mahasiswa" class="btn btn-secondary">❌ Batal</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-box">
+            <h4>ℹ️ Informasi</h4>
+            <ul>
+                <li>Setelah input nilai, IPK akan otomatis ter-update (KRITERIA 2)</li>
+                <li>Semua input nilai akan tercatat di audit trail (KRITERIA 4)</li>
+                <li>Nilai: A (4.0), AB (3.5), B (3.0), BC (2.5), C (2.0), D (1.0), E (0.0)</li>
+                <li><strong style="color: #e74c3c;">⚠️ BUSINESS RULE: Presensi minimal 75% untuk dapat input nilai!</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

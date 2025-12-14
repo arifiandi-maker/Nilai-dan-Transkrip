@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Audit Log - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all" class="active">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>🔍 Complete Audit Log</h2>
+            <p class="muted">Showing latest {{ limit }} entries</p>
+        </div>
+
+        <div class="table-container">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                        <th>Mahasiswa</th>
+                        <th>Mata Kuliah</th>
+                        <th>Detail</th>
+                        <th>User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp[:19] }}</td>
+                        <td><span class="badge badge-{{ log.action.lower() }}">{{ log.action }}</span></td>
+                        <td>{{ log.nim }} - {{ log.mahasiswa }}</td>
+                        <td>{{ log.mata_kuliah }}</td>
+                        <td class="detail-cell">{{ log.detail_perubahan }}</td>
+                        <td>{{ log.user }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="btn btn-secondary">← Kembali</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

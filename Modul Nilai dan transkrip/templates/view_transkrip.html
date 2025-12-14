@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transkrip - {{ transkrip.nama }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>📄 Transkrip Akademik</h2>
+            <a href="/transkrip/{{ transkrip.nim }}/download" class="btn btn-primary">⬇️ Download HTML</a>
+        </div>
+
+        <div class="transkrip-preview">
+            <div class="transkrip-header">
+                <h2>INSTITUT SAINS DAN TEKNOLOGI NASIONAL</h2>
+                <h3>Fakultas Ilmu Komputer</h3>
+                <h1>TRANSKRIP AKADEMIK</h1>
+            </div>
+
+            <div class="transkrip-biodata">
+                <table>
+                    <tr>
+                        <td>Nomor Induk Mahasiswa</td>
+                        <td>: {{ transkrip.nim }}</td>
+                    </tr>
+                    <tr>
+                        <td>Nama Lengkap</td>
+                        <td>: {{ transkrip.nama.upper() }}</td>
+                    </tr>
+                    <tr>
+                        <td>Program Studi</td>
+                        <td>: {{ transkrip.program_studi }}</td>
+                    </tr>
+                    <tr>
+                        <td>Angkatan</td>
+                        <td>: {{ transkrip.angkatan }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            {% for sem_data in transkrip.semester_list %}
+            <div class="transkrip-semester">
+                <h4>Semester {{ sem_data.semester }} ({{ sem_data.mata_kuliah|sum(attribute='sks') }} SKS)</h4>
+                <table class="transkrip-table">
+                    <thead>
+                        <tr>
+                            <th>Kode MK</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>SKS</th>
+                            <th>Nilai</th>
+                            <th>Mutu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mk in sem_data.mata_kuliah %}
+                        <tr>
+                            <td>{{ mk.kode_mk }}</td>
+                            <td>{{ mk.nama_mk }}</td>
+                            <td>{{ mk.sks }}</td>
+                            <td>{{ mk.nilai_huruf }}</td>
+                            <td>{{ "%.2f"|format(mk.sks * mk.nilai_angka) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+
+            <div class="transkrip-summary">
+                <h4>RINGKASAN AKADEMIK</h4>
+                <table>
+                    <tr>
+                        <td>Total SKS Ditempuh</td>
+                        <td>: {{ transkrip.total_sks }} SKS</td>
+                    </tr>
+                    <tr>
+                        <td>Indeks Prestasi Kumulatif</td>
+                        <td>: {{ "%.2f"|format(transkrip.ipk) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Predikat</td>
+                        <td>: {{ transkrip.predikat }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/nilai/mahasiswa/{{ transkrip.nim }}" class="btn btn-secondary">← Kembali ke Nilai</a>
+            <a href="/transkrip/{{ transkrip.nim }}/download" class="btn btn-primary">⬇️ Download HTML</a>
+        </div>
+
+        <div class="info-box">
+            <p>💡 <strong>Tip:</strong> Setelah download HTML, buka di browser dan Print to PDF (Ctrl+P) untuk mendapatkan file PDF.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transkrip Akademik - Ahmad Rizki</title>
+    
+        <style>
+        @page {
+            size: A4;
+            margin: 2cm 1.5cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #000;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            border-bottom: 3px double #003366;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 10px;
+        }
+        
+        .university-name {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        
+        .faculty-name {
+            font-size: 12pt;
+            color: #003366;
+            margin-bottom: 15px;
+        }
+        
+        .document-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #003366;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Biodata Section */
+        .biodata {
+            margin: 25px 0;
+            border: 1px solid #003366;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+        
+        .biodata-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 5px;
+        }
+        
+        .biodata-table {
+            width: 100%;
+        }
+        
+        .biodata-table td {
+            padding: 5px 0;
+        }
+        
+        .biodata-table td:first-child {
+            width: 150px;
+            font-weight: bold;
+        }
+        
+        .biodata-table td:nth-child(2) {
+            width: 20px;
+        }
+        
+        /* Semester Section */
+        .semester-section {
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        
+        .semester-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #003366;
+            background: #e6f0ff;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #003366;
+        }
+        
+        /* Table Styles */
+        .mk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .mk-table thead {
+            background: #003366;
+            color: white;
+        }
+        
+        .mk-table th {
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 10pt;
+            border: 1px solid #003366;
+        }
+        
+        .mk-table td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-size: 10pt;
+        }
+        
+        .mk-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .mk-table tbody tr:hover {
+            background: #e6f0ff;
+        }
+        
+        /* Column widths */
+        .col-kode { width: 12%; text-align: center; }
+        .col-nama { width: 48%; }
+        .col-sks { width: 10%; text-align: center; }
+        .col-nilai { width: 10%; text-align: center; font-weight: bold; }
+        .col-mutu { width: 20%; text-align: center; }
+        
+        /* Summary Section */
+        .summary {
+            margin-top: 30px;
+            border: 2px solid #003366;
+            padding: 20px;
+            background: #f8f9fa;
+            page-break-inside: avoid;
+        }
+        
+        .summary-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .summary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-table td:first-child {
+            width: 200px;
+            font-weight: bold;
+        }
+        
+        .summary-table td:nth-child(2) {
+            width: 20px;
+        }
+        
+        .ipk-value {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #003366;
+        }
+        
+        .predikat-value {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #006600;
+        }
+        
+        /* Signature Section */
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            page-break-inside: avoid;
+        }
+        
+        .signature-content {
+            display: inline-block;
+            text-align: center;
+            min-width: 250px;
+        }
+        
+        .signature-location {
+            margin-bottom: 5px;
+        }
+        
+        .signature-title {
+            font-weight: bold;
+            margin-bottom: 80px;
+        }
+        
+        .signature-name {
+            font-weight: bold;
+            border-top: 1px solid #000;
+            padding-top: 5px;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .signature-nip {
+            font-size: 10pt;
+            margin-top: 3px;
+        }
+        
+        /* Footer */
+        .footer-note {
+            margin-top: 30px;
+            font-size: 9pt;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+        
+        /* Grade Colors */
+        .grade-a { color: #006600; font-weight: bold; }
+        .grade-b { color: #0066cc; font-weight: bold; }
+        .grade-c { color: #cc6600; font-weight: bold; }
+        .grade-d { color: #cc6600; }
+        .grade-e { color: #cc0000; font-weight: bold; }
+        
+        @media print {
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        </style>
+    
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            
+            <div class="logo" style="border: 2px solid #003366; border-radius: 50%; 
+                 display: flex; align-items: center; justify-content: center;
+                 background: linear-gradient(135deg, #003366 0%, #0066cc 100%);
+                 color: white; font-weight: bold; font-size: 24pt;">
+                UI
+            </div>
+            <div class="university-name">Institut Sains Dan Teknologi Nasional</div>
+            <div class="faculty-name">Fakultas Ilmu Komputer</div>
+            <div class="document-title">Transkrip Akademik</div>
+        </div>
+        
+        <!-- Biodata -->
+        <div class="biodata">
+            <div class="biodata-title">DATA MAHASISWA</div>
+            <table class="biodata-table">
+                <tr>
+                    <td>Nomor Induk Mahasiswa</td>
+                    <td>:</td>
+                    <td>2106345678</td>
+                </tr>
+                <tr>
+                    <td>Nama Lengkap</td>
+                    <td>:</td>
+                    <td><strong>Ahmad Rizki</strong></td>
+                </tr>
+                <tr>
+                    <td>Program Studi</td>
+                    <td>:</td>
+                    <td>Teknik Komputer</td>
+                </tr>
+                <tr>
+                    <td>Angkatan</td>
+                    <td>:</td>
+                    <td>2021</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Semester Data -->
+        
+        <div class="semester-section">
+            <div class="semester-title">Semester 1 (10 SKS)</div>
+            <table class="mk-table">
+                <thead>
+                    <tr>
+                        <th class="col-kode">Kode MK</th>
+                        <th class="col-nama">Nama Mata Kuliah</th>
+                        <th class="col-sks">SKS</th>
+                        <th class="col-nilai">Nilai</th>
+                        <th class="col-mutu">Mutu (SKS×Nilai)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr>
+                    <td class="col-kode">TK6792</td>
+                    <td class="col-nama">Algoritma</td>
+                    <td class="col-sks">3</td>
+                    <td class="col-nilai grade-a-">A-</td>
+                    <td class="col-mutu">10.50</td>
+                </tr>
+                <tr>
+                    <td class="col-kode">TK3810</td>
+                    <td class="col-nama">Matematika</td>
+                    <td class="col-sks">4</td>
+                    <td class="col-nilai grade-b">B</td>
+                    <td class="col-mutu">12.00</td>
+                </tr>
+                <tr>
+                    <td class="col-kode">TK4181</td>
+                    <td class="col-nama">Fisika</td>
+                    <td class="col-sks">3</td>
+                    <td class="col-nilai grade-c+">C+</td>
+                    <td class="col-mutu">7.50</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Summary -->
+        <div class="summary">
+            <div class="summary-title">Ringkasan Akademik</div>
+            <table class="summary-table">
+                <tr>
+                    <td>Total SKS Ditempuh</td>
+                    <td>:</td>
+                    <td><strong>10 SKS</strong></td>
+                </tr>
+                <tr>
+                    <td>Indeks Prestasi Kumulatif</td>
+                    <td>:</td>
+                    <td><span class="ipk-value">3.00</span></td>
+                </tr>
+                <tr>
+                    <td>Predikat</td>
+                    <td>:</td>
+                    <td><span class="predikat-value">Memuaskan</span></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Signature -->
+        <div class="signature">
+            <div class="signature-content">
+                <div class="signature-location">Jakarta, 14 December 2025</div>
+                <div class="signature-title">Dekan Fakultas Ilmu Komputer</div>
+                <div class="signature-name">Prof. Dr. Ir. Muhammad Anis, M.Comp.Sc.</div>
+                <div class="signature-nip">NIP. 196108091986011001</div>
+            </div>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="footer-note">
+            <p><em>Dokumen ini dicetak secara elektronik dan sah tanpa tanda tangan basah.</em></p>
+            <p>Dicetak pada: 14 December 2025 pukul 11:15 WIB</p>
+        </div>
+    </div>
+</body>
+</html>

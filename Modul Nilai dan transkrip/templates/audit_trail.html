@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Trail - {{ mahasiswa.nama }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all" class="active">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>🔍 Audit Trail - {{ mahasiswa.nama }}</h2>
+            <p class="muted">NIM: {{ mahasiswa.nim }}</p>
+        </div>
+
+        <div class="audit-summary">
+            <h3>📊 Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="label">Total Changes</div>
+                    <div class="value">{{ report.summary.total_changes }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">New Grades</div>
+                    <div class="value">{{ report.summary.inserts }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Updates</div>
+                    <div class="value">{{ report.summary.updates }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Improvements</div>
+                    <div class="value text-success">{{ report.summary.improvements }} ↑</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Degradations</div>
+                    <div class="value text-danger">{{ report.summary.degradations }} ↓</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="audit-history">
+            <h3>📋 Riwayat Perubahan Nilai</h3>
+            <div class="table-container">
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Tipe</th>
+                            <th>Mata Kuliah</th>
+                            <th>Semester</th>
+                            <th>Nilai Lama</th>
+                            <th>Nilai Baru</th>
+                            <th>Diff</th>
+                            <th>Changed By</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for h in history %}
+                        <tr class="audit-row-{{ h.change_type.lower() }}">
+                            <td>{{ h.changed_at[:19] }}</td>
+                            <td><span class="badge badge-{{ h.change_type.lower() }}">{{ h.change_type }}</span></td>
+                            <td>{{ h.kode_mk }}</td>
+                            <td>{{ h.semester }}</td>
+                            <td>
+                                {% if h.old_nilai_huruf %}
+                                <span class="grade-badge grade-{{ h.old_nilai_huruf }}">{{ h.old_nilai_huruf }}</span>
+                                ({{ "%.2f"|format(h.old_nilai_angka) }})
+                                {% else %}
+                                -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if h.new_nilai_huruf %}
+                                <span class="grade-badge grade-{{ h.new_nilai_huruf }}">{{ h.new_nilai_huruf }}</span>
+                                ({{ "%.2f"|format(h.new_nilai_angka) }})
+                                {% else %}
+                                -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if h.nilai_diff %}
+                                    {% if h.nilai_diff > 0 %}
+                                    <span class="text-success">+{{ "%.2f"|format(h.nilai_diff) }}</span>
+                                    {% elif h.nilai_diff < 0 %}
+                                    <span class="text-danger">{{ "%.2f"|format(h.nilai_diff) }}</span>
+                                    {% else %}
+                                    0.00
+                                    {% endif %}
+                                {% else %}
+                                -
+                                {% endif %}
+                            </td>
+                            <td>{{ h.changed_by }}</td>
+                            <td class="reason-cell">{{ h.reason or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/nilai/mahasiswa/{{ mahasiswa.nim }}" class="btn btn-primary">← Kembali ke Nilai</a>
+            <a href="/audit/all" class="btn btn-secondary">Lihat Semua Audit</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

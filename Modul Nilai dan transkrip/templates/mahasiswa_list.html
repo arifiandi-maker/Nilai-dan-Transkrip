@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Mahasiswa - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa" class="active">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>👥 Daftar Mahasiswa</h2>
+            <a href="/mahasiswa/tambah" class="btn btn-primary">➕ Tambah Mahasiswa</a>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Program Studi</th>
+                        <th>Angkatan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in mahasiswa_list %}
+                    <tr>
+                        <td>{{ mhs.nim }}</td>
+                        <td>{{ mhs.nama }}</td>
+                        <td>{{ mhs.program_studi }}</td>
+                        <td>{{ mhs.angkatan }}</td>
+                        <td>
+                            <a href="/nilai/mahasiswa/{{ mhs.nim }}" class="btn-small">Lihat Nilai</a>
+                            <a href="/transkrip/{{ mhs.nim }}" class="btn-small">Transkrip</a>
+                            <a href="/audit/{{ mhs.nim }}" class="btn-small">Audit</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

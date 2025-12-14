@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Nilai - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>✏️ Update Nilai</h2>
+        </div>
+
+        <div class="info-card">
+            <h4>📋 Informasi</h4>
+            <p><strong>Mahasiswa:</strong> {{ nama }} ({{ nim }})</p>
+            <p><strong>Mata Kuliah:</strong> {{ kode_mk }} - {{ nama_mk }}</p>
+            <p><strong>Semester:</strong> {{ semester }}</p>
+            <p><strong>Nilai Saat Ini:</strong> <span class="grade-badge grade-{{ current_nilai }}">{{ current_nilai }}</span></p>
+        </div>
+
+        <div class="form-card">
+            <form method="POST" action="/nilai/update">
+                <input type="hidden" name="nim" value="{{ nim }}">
+                <input type="hidden" name="kode_mk" value="{{ kode_mk }}">
+                <input type="hidden" name="semester" value="{{ semester }}">
+
+                <div class="form-group">
+                    <label for="nilai_huruf_baru">Nilai Baru *</label>
+                    <select name="nilai_huruf_baru" id="nilai_huruf_baru" required>
+                        <option value="">-- Pilih Nilai Baru --</option>
+                        {% for nilai in nilai_options %}
+                        <option value="{{ nilai }}" {% if nilai == current_nilai %}selected{% endif %}>{{ nilai }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="changed_by">Nama Dosen *</label>
+                    <input type="text" name="changed_by" id="changed_by" required placeholder="Contoh: Dr. Andi Pratama">
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Alasan Perubahan *</label>
+                    <textarea name="reason" id="reason" rows="3" required placeholder="Jelaskan alasan update nilai (misal: Perbaikan nilai setelah review, Kesalahan input, dll)"></textarea>
+                </div>
+
+                <div class="alert alert-warning">
+                    ⚠️ <strong>Perhatian:</strong> Perubahan nilai akan dicatat di audit trail dan IPK akan otomatis ter-update.
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Update Nilai</button>
+                    <a href="/nilai/mahasiswa/{{ nim }}" class="btn btn-secondary">❌ Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

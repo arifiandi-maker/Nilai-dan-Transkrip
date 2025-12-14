@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Mahasiswa - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa" class="active">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>➕ Tambah Mahasiswa Baru</h2>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">❌ {{ error }}</div>
+        {% endif %}
+
+        <div class="form-card">
+            <form method="POST" action="/mahasiswa/tambah">
+                <div class="form-group">
+                    <label for="nim">NIM *</label>
+                    <input type="text" name="nim" id="nim" required placeholder="Contoh: 2106123456">
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap *</label>
+                    <input type="text" name="nama" id="nama" required placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="form-group">
+                    <label for="program_studi">Program Studi *</label>
+                    <input type="text" name="program_studi" id="program_studi" required placeholder="Contoh: Ilmu Komputer">
+                </div>
+
+                <div class="form-group">
+                    <label for="angkatan">Angkatan *</label>
+                    <input type="text" name="angkatan" id="angkatan" required placeholder="Contoh: 2021">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                    <a href="/mahasiswa" class="btn btn-secondary">❌ Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

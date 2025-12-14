@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilai {{ mahasiswa.nama }} - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        {% if success %}
+        <div class="alert alert-success">
+            ✅ {{ success }}
+        </div>
+        {% endif %}
+
+        <div class="page-header">
+            <div>
+                <h2>📊 Nilai Mahasiswa</h2>
+                <p class="muted">{{ mahasiswa.nama }} ({{ mahasiswa.nim }})</p>
+            </div>
+            <div class="header-actions">
+                <a href="/transkrip/{{ mahasiswa.nim }}" class="btn btn-secondary">📄 Lihat Transkrip</a>
+                <a href="/transkrip/{{ mahasiswa.nim }}/download" class="btn btn-primary">⬇️ Download PDF</a>
+                <a href="/audit/{{ mahasiswa.nim }}" class="btn btn-secondary">🔍 Audit Trail</a>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Ringkasan Akademik</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="label">Program Studi</div>
+                    <div class="value">{{ mahasiswa.program_studi }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Angkatan</div>
+                    <div class="value">{{ mahasiswa.angkatan }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Total SKS</div>
+                    <div class="value">{{ total_sks }} SKS</div>
+                </div>
+                <div class="summary-item highlight">
+                    <div class="label">IPK (Auto-Updated)</div>
+                    <div class="value ipk">{{ "%.2f"|format(ipk) }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="label">Predikat</div>
+                    <div class="value">{{ predikat }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grades-section">
+            <h3>📚 Daftar Nilai Per Semester</h3>
+            
+            {% for semester, grades in semester_data.items() %}
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h4>Semester {{ semester }}</h4>
+                    <span class="semester-sks">{{ grades|sum(attribute='sks') }} SKS</span>
+                </div>
+                
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Kode MK</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>SKS</th>
+                            <th>Nilai</th>
+                            <th>Angka</th>
+                            <th>Mutu</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for g in grades %}
+                        <tr>
+                            <td>{{ g.kode_mk }}</td>
+                            <td>{{ g.nama_mk }}</td>
+                            <td>{{ g.sks }}</td>
+                            <td><span class="grade-badge grade-{{ g.nilai_huruf }}">{{ g.nilai_huruf }}</span></td>
+                            <td>{{ "%.2f"|format(g.nilai_angka) }}</td>
+                            <td>{{ "%.2f"|format(g.mutu) }}</td>
+                            <td>
+                                <a href="/nilai/update/{{ mahasiswa.nim }}/{{ g.kode_mk }}/{{ semester }}" class="btn-small">Edit</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="action-buttons">
+            <a href="/nilai/input" class="btn btn-primary">➕ Tambah Nilai Baru</a>
+            <a href="/mahasiswa" class="btn btn-secondary">← Kembali ke Daftar</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

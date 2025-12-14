@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Mata Kuliah - Sistem Nilai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah" class="active">Mata Kuliah</a>
+                <a href="/nilai/input">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>➕ Tambah Mata Kuliah</h2>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">❌ {{ error }}</div>
+        {% endif %}
+
+        <div class="form-card">
+            <form method="POST" action="/mata-kuliah/tambah">
+                <div class="form-group">
+                    <label for="kode_mk">Kode Mata Kuliah *</label>
+                    <input type="text" name="kode_mk" id="kode_mk" required placeholder="Contoh: CS1001">
+                </div>
+
+                <div class="form-group">
+                    <label for="nama_mk">Nama Mata Kuliah *</label>
+                    <input type="text" name="nama_mk" id="nama_mk" required placeholder="Contoh: Algoritma dan Pemrograman">
+                </div>
+
+                <div class="form-group">
+                    <label for="sks">SKS *</label>
+                    <input type="number" name="sks" id="sks" min="1" max="4" required placeholder="1-4">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                    <a href="/mata-kuliah" class="btn btn-secondary">❌ Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa</p>
+        </div>
+    </footer>
+</body>
+</html>

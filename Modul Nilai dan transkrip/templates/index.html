@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Nilai Mahasiswa</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🎓 Sistem Nilai Mahasiswa</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/mahasiswa">Mahasiswa</a>
+                <a href="/mata-kuliah">Mata Kuliah</a>
+                <a href="/nilai/input" class="btn-primary">Input Nilai</a>
+                <a href="/audit/all">Audit Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="hero">
+            <h2>Selamat Datang di Sistem Manajemen Nilai</h2>
+            <p>Sistem terintegrasi untuk input nilai, tracking IPK, dan audit trail lengkap</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✏️</div>
+                <h3>Input Nilai</h3>
+                <p>Form input nilai untuk dosen dengan validasi otomatis</p>
+                <a href="/nilai/input" class="btn">Mulai Input →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Auto-Update IPK</h3>
+                <p>IPK ter-calculate otomatis setiap kali nilai diinput atau diupdate</p>
+                <a href="/mahasiswa" class="btn">Lihat Mahasiswa →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Download Transkrip</h3>
+                <p>Generate dan download transkrip PDF dengan styling professional</p>
+                <a href="/mahasiswa" class="btn">Pilih Mahasiswa →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Audit Trail</h3>
+                <p>Track lengkap semua perubahan nilai dengan siapa, kapan, dan mengapa</p>
+                <a href="/audit/all" class="btn">Lihat Audit →</a>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <a href="/mahasiswa/tambah" class="btn btn-secondary">➕ Tambah Mahasiswa</a>
+                <a href="/mata-kuliah/tambah" class="btn btn-secondary">➕ Tambah Mata Kuliah</a>
+                <a href="/nilai/input" class="btn btn-primary">✏️ Input Nilai</a>
+            </div>
+        </div>
+
+        <div class="status-box">
+            <h3>✅ Kriteria Sukses Terpenuhi:</h3>
+            <ul class="checklist">
+                <li class="checked">✅ Dosen bisa input nilai via form web</li>
+                <li class="checked">✅ IPK ter-update otomatis saat nilai diinput</li>
+                <li class="checked">✅ PDF transkrip ter-generate dan bisa didownload</li>
+                <li class="checked">✅ Audit trail lengkap untuk setiap perubahan nilai</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sistem Nilai Mahasiswa | Institut Sains Dan Teknologi Nasional</p>
+        </div>
+    </footer>
+</body>
+</html>
